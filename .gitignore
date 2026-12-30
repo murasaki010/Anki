@@ -1,0 +1,9 @@
+/dist/
+/work/
+/decks/
+/site/decks/*.json
+/tools/data/
+*.epub
+*.pdf
+__pycache__/
+.DS_Store

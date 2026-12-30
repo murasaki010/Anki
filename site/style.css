@@ -1,0 +1,95 @@
+:root { color-scheme: light dark; --bg:#f5f5ef; --paper:white; --ink:#1b332e; --soft:#536a64; --line:#dce3dd; --accent:#156651; --tint:#e2f4ea; }
+@media(prefers-color-scheme:dark){
+  :root { --bg:#111917; --paper:#1a2624; --ink:#eaf3ee; --soft:#a8c0b9; --line:#344843; --accent:#9ce6c9; --tint:#264338; }
+}
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,sans-serif }
+main { width:min(680px,92vw); padding:64px 0; overflow-wrap:anywhere }
+p,.muted { color:var(--soft) }
+#more { position:absolute; top:12px; right:16px; font-size:26px; line-height:1; background:transparent; border:0 }
+#cardPluginSlot { position:absolute; top:8px; right:12px; display:flex; gap:2px }
+#marks:not([hidden]) { display:flex; gap:2px }
+#marks button { width:40px; height:40px; border:0; padding:10px; background:transparent }
+#marks svg { width:100%; height:100%; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none }
+#bug { color:#e9ae13 }
+#marks button[aria-pressed=true] { background:color-mix(in srgb,currentColor 15%,transparent) }
+#marks button[aria-pressed=true] path:first-child { fill:currentColor }
+#bug[aria-pressed=true] path:last-child { stroke:#513304 }
+#markList { padding:0; margin:12px 0 0; list-style:none; overflow-wrap:anywhere }
+#markList li { padding:8px 0; border-top:1px solid var(--line) }
+#markList small { display:block; color:var(--soft) }
+#word:focus { outline:none }
+#settings,.subdialog { width:min(420px,94vw); max-height:90dvh; margin:12px 12px auto auto; padding:0; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:0 12px 44px #14281f24 }
+.subdialog { margin:auto }
+#settings::backdrop,.subdialog::backdrop { background:#10261c33 }
+.panel { padding:20px }
+.panel-title { display:flex; align-items:center; justify-content:space-between }
+.icon-close { font-size:22px; padding:4px 14px; border:0; background:transparent }
+#actions:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+#audioStatus:empty { display:none }
+#grades,#next { margin-top:16px }
+a { color:var(--accent); font-weight:bold; text-decoration:none }
+p { margin:6px 0 14px }
+.toolbar,.import-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0 10px }
+.toolbar,.muted { font-size:14px }
+button,textarea { font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:12px; background:var(--paper); padding:10px 14px }
+button { cursor:pointer; font-weight:600 }
+button:hover { border-color:var(--accent); box-shadow:0 3px 12px #213e3214 }
+.dropdown { flex:1; min-width:0; position:relative }
+.dropdown-trigger { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; font-weight:400; border-radius:6px; padding:8px 10px 8px 12px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:none }
+.dropdown-trigger:hover { border-color:var(--accent); box-shadow:none }
+.dropdown-trigger:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent) }
+.dropdown-trigger[aria-expanded=true] { border-color:var(--accent) }
+.dropdown-text { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.dropdown-arrow { flex:0 0 auto; display:inline-flex; align-items:center; color:var(--soft); transition:transform .14s ease }
+.dropdown-trigger[aria-expanded=true] .dropdown-arrow { transform:rotate(180deg); color:var(--accent) }
+.dropdown-chevron { width:12px; height:12px; display:block }
+.dropdown-menu { position:fixed; z-index:50; margin:0; padding:4px 0; list-style:none; background:var(--paper); border:1px solid var(--line); border-radius:6px; box-shadow:0 6px 20px #00000024; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin }
+.dropdown-option { padding:7px 12px; font-size:14px; line-height:1.4; color:var(--ink); cursor:pointer; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; user-select:none }
+.dropdown-option[data-active=true] { background:var(--tint) }
+.dropdown-option[aria-selected=true] { background:var(--accent); color:var(--paper); font-weight:600 }
+.dropdown-option[aria-selected=true][data-active=true] { filter:brightness(1.06) }
+.primary { background:var(--accent); color:var(--paper); padding-inline:24px }
+kbd { font-size:12px; opacity:.8 }
+.flashcard { position:relative; padding:54px 5% 34px; text-align:center; min-height:340px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:var(--paper); border:1px solid var(--line); border-radius:24px; box-shadow:0 8px 24px #25382f08 }
+.tag { font-size:13px; font-weight:600; color:var(--accent); background:var(--tint); padding:4px 14px; border-radius:20px }
+h2 { font:600 clamp(34px,7vw,56px)/1.2 Georgia,serif; margin:20px 0 30px; max-width:100% }
+#ipa { margin:-18px 0 24px; font:20px/1.5 'Charis SIL', 'Lucida Sans Unicode', sans-serif; max-width:100% }
+#answer { width:100%; min-width:0 }
+#senses { list-style:none; padding:0; margin:10px 0 16px; display:flex; flex-direction:column; gap:6px }
+#senses li { font-size:19px; line-height:1.5; color:var(--ink) }
+.sense-pos { display:inline-block; margin-right:8px; font-size:14px; font-weight:600; color:var(--accent); background:var(--tint); padding:1px 8px; border-radius:999px; vertical-align:baseline }
+.sense-meaning { color:var(--ink) }
+#word:lang(ja) { font-family:'Hiragino Sans','Yu Gothic',sans-serif; line-height:1.4 }
+#word:lang(ja) ~ #answer #memory { white-space:pre-line; line-height:1.9 }
+#memory { text-align:left; font-size:15px; border-left:3px solid var(--accent); padding:8px 12px; background:var(--bg); border-radius:4px }
+#examples { text-align:left; font:18px/1.55 Georgia,serif; margin:16px 0; padding-left:1.5em }
+#examples li { margin:10px 0 }
+#examples li::marker { color:var(--accent); font-weight:bold }
+#examples strong { font-weight:700; color:var(--ink) }
+.ex-trans { margin:4px 0 0; font:14px/1.5 system-ui,sans-serif; color:var(--soft) }
+#examples a { display:inline-block; margin-left:6px; font:11px system-ui; color:var(--soft); text-decoration:underline }
+#grades:not([hidden]) { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100% }
+#grades button { padding:10px 0; font-size:15px }
+#grades button:nth-child(3) { background:var(--tint) }
+#notice { color:var(--ink); border:2px solid #cc8754; padding:8px }
+.progress-section { margin:16px 0 0; padding:12px 14px; background:var(--bg); border:1px solid var(--line); border-radius:14px }
+.progress-body { display:flex; align-items:center; justify-content:center; gap:20px }
+.progress-pie { width:76px; height:76px; flex:0 0 76px }
+.progress-summary { min-width:0 }
+.progress-ratio { font:600 22px/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:.02em; color:var(--ink) }
+.settings-actions { margin-top:16px; border-top:1px solid var(--line) }
+.settings-actions:empty { display:none }
+.settings-action-btn { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 4px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; color:var(--ink); font-size:14px; font-weight:500; box-shadow:none; text-align:left }
+.settings-action-btn:hover { background:var(--bg); border-color:var(--line); box-shadow:none }
+.settings-action-btn:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.settings-action-meta { display:inline-flex; align-items:center; gap:8px }
+.action-badge { font-size:12px; font-weight:600; color:var(--accent); background:var(--tint); padding:1px 8px; border-radius:999px }
+.action-chevron { font-size:18px; line-height:1; color:var(--soft) }
+.plugin-section { margin-top:16px; border-top:1px solid var(--line); padding-top:10px }
+.plugin-section:has(#pluginSettings:empty) { display:none }
+.section-label { margin:0 0 6px; font-size:12px; font-weight:600; color:var(--soft); letter-spacing:.04em }
+.plugin-toggle { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 4px; font-size:14px; cursor:pointer }
+.plugin-toggle input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); cursor:pointer }
+.panel-divider { border:0; border-top:1px solid var(--line); margin:14px 0 }
+@media(max-width:540px){ kbd{display:none} .flashcard{padding-inline:3%} #actions button{padding:10px 12px} }

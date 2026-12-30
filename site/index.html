@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="极简多语种闪卡：独立静态词书 JSON + 独立动态进度 progress.json + 插件架构。">
+  <title>闪卡 · yukar.icu</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <button type="button" id="more" aria-label="设置" aria-haspopup="dialog" aria-controls="settings">⋯</button>
+    <p id="notice" role="status" hidden></p>
+    <section class="flashcard" aria-labelledby="word">
+      <div id="cardPluginSlot"></div>
+      <p id="tag" class="tag"></p>
+      <h2 id="word" tabindex="-1" aria-live="polite"></h2>
+      <p id="ipa" hidden></p>
+      <div id="answer" hidden>
+        <ul id="senses"></ul>
+        <p id="memory"></p>
+        <ol id="examples"></ol>
+      </div>
+      <div id="actions">
+        <button type="button" id="reveal" class="primary">继续 <kbd>空格</kbd></button>
+        <button type="button" id="forgot">不会 <kbd>↵</kbd></button>
+        <button type="button" id="speak">🔊 发音</button>
+        <p id="audioStatus" class="muted" role="status"></p>
+      </div>
+      <div id="grades" hidden aria-label="复习评分"></div>
+      <button type="button" id="next" class="primary" hidden>继续 <kbd>空格</kbd></button>
+    </section>
+    <dialog id="settings" aria-label="设置">
+      <div class="panel">
+        <div class="panel-title"><strong>设置</strong><button type="button" id="closeSettings" class="icon-close" aria-label="关闭设置">×</button></div>
+        <div class="toolbar"><label for="language">语言</label><div id="languageBox" class="dropdown"></div></div>
+        <div class="toolbar"><label for="book">词书</label><div id="bookBox" class="dropdown"></div></div>
+        <div class="toolbar"><label for="unit">单元</label><div id="unitBox" class="dropdown"></div></div>
+        <section class="progress-section" aria-label="词书学习进度">
+          <div id="progressChart"></div>
+        </section>
+        <section id="settingsActions" class="settings-actions" aria-label="词书操作"></section>
+        <section class="plugin-section" aria-label="插件">
+          <p class="section-label">插件</p>
+          <div id="pluginSettings"></div>
+        </section>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "yukar-anki-flashcards",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript static flashcard web app with per-book JSON decks and list-based units.",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "serve": "python3 tools/serve.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}
